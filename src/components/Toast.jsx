@@ -13,9 +13,6 @@ export const Toast = ({ message, type = 'success', duration = 5000, onClose }) =
     return () => clearTimeout(timer);
   }, [duration, onClose]);
 
-  const persona = {edad: 30, nombre: 'Juan'};
-  console.log(persona.tipoprofesion?.nombre);
-
   if (!visible) return null;
 
   const bgColor = {

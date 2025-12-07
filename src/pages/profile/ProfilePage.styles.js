@@ -1,0 +1,25 @@
+const styles = {
+  page: "min-h-screen bg-gray-50 pt-16",
+  container: "container mx-auto px-4 py-8",
+  maxWidth: "max-w-4xl mx-auto",
+  card: "bg-white rounded-xl shadow-lg p-6 mb-8",
+  header: "flex flex-col md:flex-row md:items-center md:justify-between",
+  userInfo: "flex items-center mb-4 md:mb-0",
+  avatar: "w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 text-2xl font-bold mr-4",
+  userName: "text-2xl font-bold text-gray-800",
+  userEmail: "text-gray-600",
+  badge: "px-2 py-1 text-xs font-semibold rounded-full",
+  badgeContainer: "flex items-center mt-1",
+  memberSince: "text-xs text-gray-500 ml-2",
+  buttonGroup: "flex space-x-3",
+  button: "bg-teal-500 hover:bg-teal-600 text-white font-medium py-2 px-4 rounded-lg transition duration-300",
+  buttonDanger: "bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium py-2 px-4 rounded-lg transition duration-300",
+  grid: "grid grid-cols-1 md:grid-cols-3 gap-8",
+  section: "bg-white rounded-xl shadow-lg p-6",
+  sectionTitle: "text-xl font-bold text-gray-800 mb-4",
+  infoRow: "flex justify-between py-3 border-b border-gray-100",
+  infoLabel: "text-gray-600",
+  infoValue: "text-gray-800 font-medium",
+};
+
+export default styles;

@@ -1,68 +1,37 @@
-// src/services/appointmentService.js
+import BaseStorageService from './BaseStorageService';
+
+const storage = new BaseStorageService('medtime_appointments');
+
 export const appointmentService = {
-  // Obtener todas las citas del usuario actual
   getUserAppointments: (userId) => {
-    const allAppointments = JSON.parse(
-      localStorage.getItem("medtime_appointments") || "[]"
-    );
-    return allAppointments.filter(
-      (appointment) => appointment.userId === userId
-    );
+    return storage.filter((appointment) => appointment.userId === userId);
   },
 
-  // Obtener todas las citas (para admin)
   getAllAppointments: () => {
-    return JSON.parse(localStorage.getItem("medtime_appointments") || "[]");
+    return storage.getAll();
   },
 
-  // Crear nueva cita
   createAppointment: (appointmentData) => {
-    const appointments = JSON.parse(
-      localStorage.getItem("medtime_appointments") || "[]"
-    );
-
     const newAppointment = {
-      id: Date.now(),
       ...appointmentData,
-      createdAt: new Date().toISOString(),
-      status: "pending", // pending, confirmed, cancelled, completed
+      status: "pending",
     };
 
-    appointments.push(newAppointment);
-    localStorage.setItem("medtime_appointments", JSON.stringify(appointments));
-
-    return newAppointment;
+    return storage.create(newAppointment);
   },
 
-  // Actualizar cita
   updateAppointment: (id, updates) => {
-    const appointments = JSON.parse(
-      localStorage.getItem("medtime_appointments") || "[]"
-    );
-    const index = appointments.findIndex((app) => app.id === id);
-
-    if (index === -1) {
+    try {
+      return storage.update(id, updates);
+    } catch {
       throw new Error("Cita no encontrada");
     }
-
-    appointments[index] = { ...appointments[index], ...updates };
-    localStorage.setItem("medtime_appointments", JSON.stringify(appointments));
-
-    return appointments[index];
   },
 
-  // Eliminar cita
   deleteAppointment: (id) => {
-    const appointments = JSON.parse(
-      localStorage.getItem("medtime_appointments") || "[]"
-    );
-    const filtered = appointments.filter((app) => app.id !== id);
-    localStorage.setItem("medtime_appointments", JSON.stringify(filtered));
-
-    return true;
+    return storage.delete(id);
   },
 
-  // Obtener estadísticas
   getStats: (userId) => {
     const userAppointments = appointmentService.getUserAppointments(userId);
 
@@ -78,7 +47,6 @@ export const appointmentService = {
     };
   },
 
-  // Filtrar citas por estado
   filterByStatus: (userId, status) => {
     const userAppointments = appointmentService.getUserAppointments(userId);
     return userAppointments.filter(
@@ -86,7 +54,6 @@ export const appointmentService = {
     );
   },
 
-  // Buscar citas
   searchAppointments: (userId, searchTerm) => {
     const userAppointments = appointmentService.getUserAppointments(userId);
     const term = searchTerm.toLowerCase();

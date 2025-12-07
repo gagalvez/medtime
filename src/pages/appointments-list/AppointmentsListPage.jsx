@@ -1,7 +1,6 @@
-// src/pages/AppointmentsListPage.jsx
 import { useState, useEffect } from "react";
-import { useAuth } from "../context/AuthContext";
-import { appointmentService } from "../services/appointmentService";
+import { useAuth } from "../../context/AuthContext";
+import { appointmentService } from "../../services/appointmentService";
 import { Link } from "react-router-dom";
 
 export default function AppointmentsListPage() {
@@ -13,7 +12,6 @@ export default function AppointmentsListPage() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Cargar citas al montar el componente
   useEffect(() => {
     loadAppointments();
   }, [user]);
@@ -31,18 +29,15 @@ export default function AppointmentsListPage() {
     setLoading(false);
   };
 
-  // Filtrar citas
   useEffect(() => {
     if (!user) return;
 
     let filtered = appointments;
 
-    // Filtrar por estado
     if (activeFilter !== "all") {
       filtered = appointmentService.filterByStatus(user.id, activeFilter);
     }
 
-    // Filtrar por búsqueda
     if (searchTerm.trim()) {
       filtered = appointmentService.searchAppointments(user.id, searchTerm);
     }
@@ -55,9 +50,7 @@ export default function AppointmentsListPage() {
       await appointmentService.updateAppointment(appointmentId, {
         status: newStatus,
       });
-      loadAppointments(); // Recargar citas
-
-      // Mostrar mensaje de éxito
+      loadAppointments();
       alert(
         `Cita ${
           newStatus === "cancelled" ? "cancelada" : "confirmada"
@@ -75,7 +68,7 @@ export default function AppointmentsListPage() {
 
     try {
       await appointmentService.deleteAppointment(appointmentId);
-      loadAppointments(); // Recargar citas
+      loadAppointments();
       alert("Cita eliminada exitosamente");
     } catch (error) {
       alert("Error al eliminar la cita: " + error.message);

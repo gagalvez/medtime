@@ -1,7 +1,6 @@
-// src/pages/SignupPage.jsx
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function SignupPage() {
   const navigate = useNavigate();
@@ -14,8 +13,6 @@ export default function SignupPage() {
     confirmPassword: "",
     phone: "",
     birthDate: "",
-    gender: "",
-    address: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -29,7 +26,6 @@ export default function SignupPage() {
       [name]: value,
     });
 
-    // Limpiar error cuando el usuario escribe
     if (errors[name]) {
       setErrors({
         ...errors,
@@ -48,7 +44,7 @@ export default function SignupPage() {
 
     if (!formData.email.trim()) {
       newErrors.email = "El correo es obligatorio";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (!/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
       newErrors.email = "Correo electrónico inválido";
     }
 
@@ -62,8 +58,8 @@ export default function SignupPage() {
       newErrors.confirmPassword = "Las contraseñas no coinciden";
     }
 
-    if (formData.phone && !/^\d{10}$/.test(formData.phone.replace(/\D/g, ""))) {
-      newErrors.phone = "Teléfono inválido (10 dígitos)";
+    if (formData.phone && !/^\d{9}$/.test(formData.phone.replace(/\D/g, ""))) {
+      newErrors.phone = "Teléfono inválido (debe tener 10 dígitos)";
     }
 
     if (formData.birthDate) {
@@ -92,13 +88,10 @@ export default function SignupPage() {
     setIsSubmitting(true);
 
     try {
-      // Preparar datos para enviar (sin confirmPassword)
+      // eslint-disable-next-line no-unused-vars
       const { confirmPassword, ...userData } = formData;
 
-      // Llamar a la función de registro
       await signup(userData);
-
-      // Redirigir a la página principal
       navigate("/", {
         replace: true,
         state: { message: "¡Registro exitoso! Bienvenido a MedTime" },
@@ -107,7 +100,6 @@ export default function SignupPage() {
       setSignupError(
         error.message || "Error al registrar. Por favor intenta de nuevo."
       );
-      console.error("Signup error:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -117,7 +109,6 @@ export default function SignupPage() {
     <div className="min-h-screen bg-gray-50 pt-16">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
-          {/* Encabezado */}
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-800">Crear Cuenta</h1>
             <p className="text-gray-600 mt-2">
@@ -148,6 +139,7 @@ export default function SignupPage() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
+                  maxLength={100}
                   className={`w-full border ${
                     errors.name ? "border-red-500" : "border-gray-300"
                   } rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-teal-500`}
@@ -168,6 +160,7 @@ export default function SignupPage() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
+                  maxLength={100}
                   className={`w-full border ${
                     errors.email ? "border-red-500" : "border-gray-300"
                   } rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-teal-500`}
@@ -225,17 +218,18 @@ export default function SignupPage() {
               {/* Teléfono */}
               <div>
                 <label className="block text-gray-700 mb-2 font-medium">
-                  Teléfono
+                  Teléfono (9 dígitos)
                 </label>
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
+                  maxLength={15}
                   className={`w-full border ${
                     errors.phone ? "border-red-500" : "border-gray-300"
                   } rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-teal-500`}
-                  placeholder="55 1234 5678"
+                  placeholder="9 12345678"
                 />
                 {errors.phone && (
                   <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
@@ -261,40 +255,6 @@ export default function SignupPage() {
                     {errors.birthDate}
                   </p>
                 )}
-              </div>
-
-              {/* Género */}
-              <div>
-                <label className="block text-gray-700 mb-2 font-medium">
-                  Género
-                </label>
-                <select
-                  name="gender"
-                  value={formData.gender}
-                  onChange={handleChange}
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-teal-500"
-                >
-                  <option value="">Seleccionar</option>
-                  <option value="male">Masculino</option>
-                  <option value="female">Femenino</option>
-                  <option value="other">Otro</option>
-                  <option value="prefer-not-to-say">Prefiero no decir</option>
-                </select>
-              </div>
-
-              {/* Dirección */}
-              <div className="md:col-span-2">
-                <label className="block text-gray-700 mb-2 font-medium">
-                  Dirección
-                </label>
-                <textarea
-                  name="address"
-                  value={formData.address}
-                  onChange={handleChange}
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-teal-500"
-                  rows="2"
-                  placeholder="Calle, número, colonia, ciudad"
-                />
               </div>
 
               {/* Términos y condiciones */}

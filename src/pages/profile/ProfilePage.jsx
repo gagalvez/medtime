@@ -1,5 +1,4 @@
-// src/pages/ProfilePage.jsx - VERSIÓN CORREGIDA
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function ProfilePage() {
@@ -11,7 +10,6 @@ export default function ProfilePage() {
     navigate("/");
   };
 
-  // Si no está autenticado, mostrar mensaje
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-50 pt-16">
@@ -46,12 +44,10 @@ export default function ProfilePage() {
     );
   }
 
-  // Si está autenticado, mostrar perfil
   return (
     <div className="min-h-screen bg-gray-50 pt-16">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          {/* Encabezado del perfil */}
           <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between">
               <div className="flex items-center mb-4 md:mb-0">
@@ -99,7 +95,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Contenido principal del perfil */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Columna izquierda: Información personal */}
             <div className="md:col-span-2">
@@ -152,30 +147,6 @@ export default function ProfilePage() {
                           return ` (${age} años)`;
                         })()}
                       </p>
-                    </div>
-                  )}
-                  {user.gender && (
-                    <div>
-                      <label className="block text-gray-600 text-sm mb-1">
-                        Género
-                      </label>
-                      <p className="font-medium">
-                        {user.gender === "male"
-                          ? "Masculino"
-                          : user.gender === "female"
-                          ? "Femenino"
-                          : user.gender === "other"
-                          ? "Otro"
-                          : "No especificado"}
-                      </p>
-                    </div>
-                  )}
-                  {user.address && (
-                    <div className="md:col-span-2">
-                      <label className="block text-gray-600 text-sm mb-1">
-                        Dirección
-                      </label>
-                      <p className="font-medium">{user.address}</p>
                     </div>
                   )}
                 </div>
@@ -282,28 +253,6 @@ export default function ProfilePage() {
                       Pendiente
                     </span>
                   </div>
-
-                  {/* Debug info (solo desarrollo) */}
-                  {process.env.NODE_ENV === "development" && (
-                    <div className="mt-4 pt-4 border-t">
-                      <h3 className="font-medium text-gray-700 mb-2">
-                        Debug Info
-                      </h3>
-                      <button
-                        onClick={() => {
-                          console.log("Usuario completo:", user);
-                          console.log("isAuthenticated:", isAuthenticated);
-                          console.log(
-                            "localStorage medtime_user:",
-                            localStorage.getItem("medtime_user")
-                          );
-                        }}
-                        className="w-full text-left p-2 bg-gray-100 hover:bg-gray-200 rounded text-sm"
-                      >
-                        Mostrar datos en consola
-                      </button>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
